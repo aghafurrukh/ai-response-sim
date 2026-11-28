@@ -5,6 +5,8 @@
 !src/
 !src/lib/
 !src/lib/simulation-core.mjs
+!src/lib/vireon-case.mjs
+!src/lib/vireon.json
 agent/**/.env*
 agent/**/node_modules
 agent/**/data

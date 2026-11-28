@@ -7,3 +7,6 @@
 .ai-status.loading .ai-status-mark{animation:ai-spin 1.6s linear infinite}
 @keyframes ai-spin{to{transform:rotate(360deg)}}
 .room-layout[hidden]{display:none}
+.demo-pill #mode-label{width:auto;height:auto;background:transparent;border-radius:0;white-space:nowrap}
+
+.scenario-preset{max-width:480px;margin-bottom:20px}.home-actions{flex-wrap:wrap}.case-evidence{margin-bottom:24px}.case-evidence[hidden]{display:none}.case-observations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.case-observations article{display:grid;align-content:start;gap:6px;border-top:1px solid var(--line);padding:12px 0;min-width:0;overflow-wrap:anywhere}.case-observations b{font-size:11px;letter-spacing:0}.case-observations strong{font-size:19px;font-family:var(--serif)}.case-observations span,.case-observations small{font-size:10px;line-height:1.5;color:var(--muted)}.case-observations .case-warning{color:var(--amber-ink)}@media(max-width:620px){.case-observations{grid-template-columns:1fr}.home-actions .button{height:auto;min-height:43px;text-align:left}.reaction-card-top{flex-wrap:wrap}.reaction-actor{min-width:0;overflow-wrap:anywhere}.room-heading{gap:10px}.room-heading h1{overflow-wrap:anywhere}.room-aside{grid-template-columns:1fr}.setup-aside #preview-case[hidden]{display:none}}

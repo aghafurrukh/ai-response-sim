@@ -2,7 +2,8 @@
 FROM node:22-bookworm-slim AS source
 WORKDIR /app
 COPY agent ./agent
-COPY src/lib/simulation-core.mjs ./src/lib/simulation-core.mjs
+COPY src/lib/simulation-core.mjs src/lib/vireon-case.mjs ./src/lib/
+COPY src/lib/vireon.json ./src/lib/vireon.json
 
 FROM node:22-bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*

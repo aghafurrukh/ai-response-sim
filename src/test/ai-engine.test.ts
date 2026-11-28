@@ -2,6 +2,7 @@
 import { test } from "vitest";
 import assert from "node:assert/strict";
 import { createEngine, ModelError } from "../lib/ai-engine.server";
+import { createCaseScenario } from '../lib/vireon-case.mjs';
 
 const scenario = () => ({
   move: "Enter a regional market", context: "Fictional company, no market facts supplied.", objective: "Test demand safely.", horizon: "Next 12 months", totalRounds: 2,
@@ -58,4 +59,21 @@ test("compare and brief", async () => {
 test("rejects invalid model output", async () => {
   const engine = createEngine({ complete: async () => ({ reaction: "x", uncertainty: "certain" }) });
   await assert.rejects(engine.generateRound(scenario(), 0), /invalid uncertainty/);
+});
+
+test('Vireon evidence reaches every actor, synthesis, comparison and brief', async () => {
+  const fake = fakeComplete();
+  const engine = createEngine({ complete: fake.complete });
+  const input = createCaseScenario();
+  input.rounds.push(await engine.generateRound(input, 0));
+  assert.deepEqual(input.rounds[0].responseOptions.map(option => option.title), ['Commit €6M to Southeast Asia', 'Gate the Southeast Asia rollout', 'Revisit the US alternative']);
+  input.rounds[0].responseId = 'pilot';
+  input.rounds.push(await engine.generateRound(input, 1));
+  input.rounds[1].responseId = 'commit';
+  await engine.compare(input);
+  const result = await engine.brief(input);
+  assert.ok(fake.calls.every(call => call.input.scenario.caseEvidence.asOf === '2026-11-23'));
+  assert.ok(fake.calls.every(call => call.input.scenario.caseEvidence.facts.us_separator_orders_open.length === 11));
+  assert.equal(fake.calls.find(call => call.input.alternatives).input.alternatives.proceed, 'Commit to SEA');
+  assert.equal(result.signals.length, 7);
 });

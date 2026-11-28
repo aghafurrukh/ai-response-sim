@@ -39,3 +39,7 @@ use the editor.
 - Maritime uses OpenRouter server-side credentials and atomic per-conversation files under /data; dashboard browser storage remains separate. Why: durable agent sessions must not change the original dashboard's stateless design.
 - Acknowledge chat jobs before model generation, checkpoint results, and require explicit retries after errors or interrupted jobs. Why: the Maritime chat deadline is shorter than multi-actor inference and uncertain calls must not be replayed silently.
 - Keep the agent's /chat private behind Maritime's authenticated front door, not a public web-agent URL; never persist or prompt transient context. Why: conversation identifiers alone are not authentication.
+
+## Case scenarios
+- Keep the fictional case pack in src/lib/vireon.json and pure case helpers in src/lib/vireon-case.mjs, shared by the dashboard and agent; include both in the agent container. Why: one sourced snapshot avoids divergent facts and preserves Worker-compatible logic.
+- Keep case observation provenance, periods and plan/estimate labels distinct from hypothetical round outcomes; evaluate revisit thresholds independently of assumption status. Why: historical readings and mock series can disagree and a weakened assumption can already trigger review.

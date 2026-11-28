@@ -1,6 +1,8 @@
 (() => {
   'use strict';
   const M = window.AtenosSimulation;
+  const V = window.AtenosVireon;
+  let setupCaseId = null;
   const STORAGE_KEY = 'atenos-strategic-simulation-v1';
   const $ = (selector, parent = document) => parent.querySelector(selector);
   const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
@@ -61,6 +63,22 @@
     const previewActors = scenario.actors.slice(0, 5);
     $('.mini-actors', $('#recent-card')).innerHTML = `<span>Outside</span><i>•</i>${previewActors.filter(a => a.side === 'external').slice(0, 2).map(a => `<span>${escapeHtml(a.name)}</span>`).join('')}<i>•</i><span>Inside</span>${previewActors.filter(a => a.side === 'internal').slice(0, 2).map(a => `<span>${escapeHtml(a.name)}</span>`).join('')}`;
   }
+  function startVireon() {
+    scenario = M.createScenario({ caseId: 'vireon' });
+    scenario.mode = 'demo'; scenario.rounds.push(M.generateRound(scenario, 0)); scenario.status = 'running'; selectedResponse = null; save(); renderHome(); go('room');
+  }
+  function fillSetup(value) {
+    setupCaseId = value.caseId || null;
+    $('#scenario-preset').value = setupCaseId || 'custom';
+    $('#preview-case').hidden = setupCaseId !== 'vireon';
+    $('#move-title').value = value.move; $('#company-context').value = value.context || ''; $('#objective').value = value.objective || ''; $('#horizon').value = value.horizon || 'Next 12 months'; $('#round-count').value = String(value.totalRounds || 3);
+    renderActorEditor(value.actors);
+  }
+  function renderCaseEvidence() {
+    const node = $('#case-evidence'); node.hidden = scenario.caseId !== 'vireon';
+    if (node.hidden) { node.innerHTML = ''; return; }
+    node.innerHTML = `<div class="section-heading"><div><div class="eyebrow muted">FICTIONAL CASE · AS OF ${escapeHtml(V.CASE.asOf)}</div><h2>Vireon decision evidence</h2></div></div><div class="case-observations">${V.observations().map(o => `<article><b>${escapeHtml(o.label)}</b><strong>${escapeHtml(o.value)} ${escapeHtml(o.unit)}</strong><span>${escapeHtml(o.period)} · ${escapeHtml(o.basis)}</span><span>Assumption: ${escapeHtml(o.assumptionStatus)} · Revisit ${escapeHtml(o.operator)} ${o.threshold} ${escapeHtml(o.unit)}</span><b class="${o.triggered ? 'case-warning' : ''}">${o.triggered ? 'REVIEW TRIGGERED' : 'GATE NOT TRIGGERED'}</b><small>${escapeHtml(o.history)}</small><small>Source: ${escapeHtml(o.source)}</small></article>`).join('')}</div>`;
+  }
   function startSample() {
     scenario = M.createScenario({ kind: 'sample', move: 'Enter a new regional market', context: 'Vireon is a fictional industrial equipment maker. No additional company facts provided.', objective: 'Test whether a measured market entry can build durable customer demand.', horizon: 'Next 12 months', totalRounds: 3, actors: M.DEFAULT_ACTORS });
     scenario.mode = 'demo'; scenario.rounds.push(M.generateRound(scenario, 0)); scenario.status = 'running'; selectedResponse = null; save(); renderHome(); go('room');
@@ -70,17 +88,17 @@
     const actors = readActors();
     if (actors.length < 2) { showToast('Keep at least two actors to make the scenario useful.'); return; }
     const move = $('#move-title').value.trim(); if (!move) { showToast('Add a strategic move to test.'); $('#move-title').focus(); return; }
-    scenario = M.createScenario({ move, context: $('#company-context').value, objective: $('#objective').value, horizon: $('#horizon').value, totalRounds: Number($('#round-count').value), actors });
-    scenario.mode = 'ai'; scenario.status = 'generating'; scenario.lastError = ''; scenario.assumptions = [
+    scenario = M.createScenario({ ...(setupCaseId === 'vireon' ? { caseId: 'vireon' } : {}), move, context: $('#company-context').value, objective: $('#objective').value, horizon: $('#horizon').value, totalRounds: Number($('#round-count').value), actors });
+    scenario.mode = 'ai'; scenario.status = 'generating'; scenario.lastError = ''; scenario.assumptions = [...(setupCaseId === 'vireon' ? V.CASE.assumptions : []),
       'Reactions are model-generated hypotheses based only on the scenario information provided.',
-      'No external research or verified company facts are added by this prototype.',
+      setupCaseId === 'vireon' ? 'Grounded in the fictional Vireon case snapshot of 23 November 2026; no live research or new observations are added.' : 'No external research or verified company facts are added by this prototype.',
       'Qualitative uncertainty is not a probability; validate important claims before acting.'
     ]; selectedResponse = null; save(); renderHome(); go('room', { allowEmpty: true });
     await generateRoundFromModel(0);
   }
   const keySignalName = key => ({ customerConfidence: 'CUSTOMER CONFIDENCE', competitivePressure: 'COMPETITIVE PRESSURE', deliveryReadiness: 'DELIVERY READINESS', regulatoryClarity: 'REGULATORY CLARITY' })[key] || key;
   function renderRoom() {
-    renderModeLabel();
+    renderModeLabel(); renderCaseEvidence();
     $('#room-scenario-label').textContent = scenario.horizon.toUpperCase(); $('#room-title').textContent = scenario.move;
     $('#room-context').textContent = `${scenario.totalRounds} rounds · ${scenario.horizon} · ${scenario.mode === 'ai' ? 'AI-generated scenario hypotheses' : 'Synthetic demo outcomes'}`;
     const index = scenario.rounds.length - 1;
@@ -121,6 +139,7 @@
   const DIMENSIONS = ['Objective', 'Customer response', 'Financial pressure', 'Operational load', 'Regulatory exposure', 'Execution complexity', 'Key uncertainty'];
   async function renderCompare() {
     const status = $('#compare-status');
+    ['A','B','C'].forEach((path, i) => { $(`#path-label-${path}`).textContent = scenario.caseId === 'vireon' ? V.comparisonLabels[i] : ['Proceed as proposed', 'Stage a guarded pilot', 'Wait and learn first'][i]; });
     if (scenario.mode === 'ai') {
       if (!scenario.comparison) {
         $('#compare-body').innerHTML = '';
@@ -135,8 +154,9 @@
       return;
     }
     showModelStatus(status);
-    $('#compare-body').innerHTML = DIMENSIONS.map(dimension => `<tr><th>${escapeHtml(dimension)}</th>${['A', 'B', 'C'].map(path => `<td>${escapeHtml(M.qualitativeFor(path, dimension, scenario.rounds))}</td>`).join('')}</tr>`).join('');
+    $('#compare-body').innerHTML = DIMENSIONS.map(dimension => `<tr><th>${escapeHtml(dimension)}</th>${['A', 'B', 'C'].map(path => `<td>${escapeHtml(scenario.caseId === 'vireon' ? V.comparisonValue(path, dimension) : M.qualitativeFor(path, dimension, scenario.rounds))}</td>`).join('')}</tr>`).join('');
     const chosen = scenario.rounds.map(round => round.responseTitle).filter(Boolean);
+    if (scenario.caseId === 'vireon') { $('#compare-question').textContent = 'What evidence would justify the full €6M SEA commitment rather than a gated rollout or US alternative?'; $('#compare-rationale').textContent = `Path rehearsed: ${chosen.join(' → ')}. Capital allocation and immediate US recovery are separate decisions; no assembly cost or guaranteed tariff relief is assumed.`; return; }
     $('#compare-question').textContent = chosen.includes('Pause and learn first') ? 'Which unknown is valuable enough to justify waiting?' : chosen.includes('Commit to the full move') ? 'What evidence would justify this level of commitment?' : 'What pilot result would justify scaling or stopping?';
     $('#compare-rationale').textContent = `The rehearsal explored ${chosen.length ? chosen.join(' → ').toLowerCase() : 'several company response options'}. Use the three paths to test where the team wants a learning gate, where it can accept exposure, and what evidence would change its pace.`;
   }
@@ -154,6 +174,7 @@
     } else showModelStatus(status);
     const brief = M.buildBrief(scenario);
     if (aiBrief) Object.assign(brief, aiBrief, { caveat: 'Model-generated scenario analysis based only on the information entered and this rehearsal. No external research was used; validate assumptions before acting.' });
+    if (scenario.caseId === 'vireon') { const grounded = V.caseBrief(scenario); brief.signals = grounded.signals; brief.caveat = grounded.caveat; }
     const list = items => `<ul>${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
     $('#brief-document').innerHTML = `<div class="document-top"><span class="document-brand"><span class="brand-mark small">a</span> ATENOS / DECISION BRIEF · ${scenario.mode === 'ai' ? 'MODEL-GENERATED' : 'DEMO'}</span><span class="document-date">${new Intl.DateTimeFormat(undefined, { dateStyle: 'long' }).format(new Date())}</span></div><div class="document-title"><div class="eyebrow muted">STRATEGIC RESPONSE SIMULATION · ${brief.completedRounds} ROUNDS</div><h2>${escapeHtml(brief.title)}</h2><div class="document-meta"><span>OBJECTIVE</span><b>${escapeHtml(brief.objective)}</b><span>HORIZON</span><b>${escapeHtml(brief.horizon)}</b></div></div><div class="document-callout"><span>✳</span><div><b>Decision to strengthen</b><p>${escapeHtml(brief.summary || 'Rehearse how the world around the company — and the company itself — might respond before committing to the move.')}</p></div></div><div class="brief-section-grid"><section class="brief-section"><div class="brief-section-label"><span>01</span> RESPONSE PATH REHEARSED</div>${list(brief.selectedResponses.length ? brief.selectedResponses : ['No company response selected yet.'])}</section><section class="brief-section"><div class="brief-section-label"><span>02</span> KEY RISKS</div>${list(brief.risks)}</section><section class="brief-section"><div class="brief-section-label"><span>03</span> OPPORTUNITIES</div>${list(brief.opportunities)}</section><section class="brief-section"><div class="brief-section-label"><span>04</span> CONTINGENCIES</div>${list(brief.contingencies)}</section><section class="brief-section"><div class="brief-section-label"><span>05</span> DECISION POINTS</div>${list(brief.decisionPoints)}</section><section class="brief-section"><div class="brief-section-label"><span>06</span> SIGNALS TO WATCH</div>${list(brief.signals)}</section></div><div class="brief-section assumptions-brief"><div class="brief-section-label"><span>◈</span> ASSUMPTIONS & LIMITS</div>${list(brief.assumptions)}<p class="brief-caveat">${escapeHtml(brief.caveat)}</p></div><div class="document-bottom"><span>ATENOS · SCENARIOS FOR BETTER QUESTIONS, NOT CERTAINTY</span><span>PREPARED FOR A LEADERSHIP WORKSHOP</span></div>`;
   }
@@ -172,6 +193,7 @@
   document.addEventListener('click', event => {
     const nav = event.target.closest('[data-view]'); if (nav) { go(nav.dataset.view); return; }
     const destination = event.target.closest('[data-go]'); if (destination) { go(destination.dataset.go); return; }
+    if (event.target.closest('#start-vireon') || event.target.closest('#preview-case')) { startVireon(); return; }
     if (event.target.closest('#start-sample') || event.target.closest('#open-sample')) { startSample(); return; }
     if (event.target.closest('#add-actor')) { const current = readActors(); current.push({ id: `actor-${Date.now()}`, name: '', side: 'external', category: 'Stakeholder', interest: '' }); renderActorEditor(current); const inputs = $$('.actor-name-input', $('#actor-editor')); inputs[inputs.length - 1].focus(); return; }
     const remove = event.target.closest('.remove-actor'); if (remove) { const current = readActors(); if (current.length <= 2) { showToast('A simulation needs at least two actors.'); return; } const row = remove.closest('.actor-edit-row'); renderActorEditor(current.filter(a => a.id !== row.dataset.actorId)); return; }
@@ -185,7 +207,6 @@
     const response = event.target.closest('[data-response]'); if (response) handleResponse(event);
   });
   $('#scenario-form').addEventListener('submit', setupToRoom);
-  document.addEventListener('change', event => { if (event.target.matches('.actor-side-input')) { const actors = readActors(); renderActorEditor(actors); } });
-  $('#move-title').value = scenario.move; $('#company-context').value = scenario.context || ''; $('#objective').value = scenario.objective || ''; $('#horizon').value = scenario.horizon || 'Next 12 months'; $('#round-count').value = String(scenario.totalRounds || 3);
-  renderActorEditor(scenario.actors.length ? scenario.actors : M.DEFAULT_ACTORS); renderHome(); renderModeLabel();
+  document.addEventListener('change', event => { if (event.target.matches('#scenario-preset')) { fillSetup(event.target.value === 'vireon' ? V.createCaseScenario() : M.createScenario()); return; } if (event.target.matches('.actor-side-input')) { const actors = readActors(); renderActorEditor(actors); } });
+  fillSetup(scenario); renderHome(); renderModeLabel();
 })();

@@ -36,6 +36,28 @@ test('defaults to a three-round rehearsal with internal and external actors', as
   assert.equal(s.scenario.actors.some(a => a.side === 'external'), true);
 });
 
+test('Vireon command loads sourced facts and completes a persistent case rehearsal', async t => {
+  const calls = [];
+  const f = await fixture(t, fakeComplete(calls));
+  await f.chat('vireon');
+  await f.chat('rounds: 2');
+  await f.chat('start');
+  await f.facilitator.drain();
+  await f.chat('pilot');
+  await f.facilitator.drain();
+  await f.chat('commit');
+  await f.facilitator.drain();
+  const s = await f.store.read(f.store.key('cli', 'leadership-team'));
+  assert.equal(s.stage, 'complete');
+  assert.equal(s.scenario.caseId, 'vireon');
+  assert.equal(s.scenario.actors.length, 8);
+  assert.equal(s.scenario.aiBrief.signals.length, 7);
+  assert.ok(calls.every(call => call.scenario.caseEvidence.asOf === '2026-11-23'));
+  assert.match((await f.chat('brief')).response, /Commit to SEA/);
+  const restart = new Facilitator({ store: new SessionStore(f.directory), complete: fakeComplete(), model: 'test/model' });
+  assert.match((await restart.chat({ message: 'status', source: 'cli', conversation_id: 'leadership-team' })).response, /376/);
+});
+
 test('HTTP flow persists a two-round rehearsal, custom response, seven comparison dimensions and full brief', async t => {
   const calls = [];
   const f = await fixture(t, fakeComplete(calls));

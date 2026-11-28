@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { createEngine, validateScenario } from '../src/lib/simulation-core.mjs';
+import { createEngine, validateScenario, createCaseScenario } from '../src/lib/simulation-core.mjs';
 
 const ACTORS = [
   { id: 'competitor', name: 'Competitors', side: 'external', category: 'Competitor', interest: 'Protect market position and margins.' },
@@ -16,8 +16,9 @@ export function formatRound(round) {
 }
 export function formatOutputs(scenario) {
   const comparison = scenario.comparison;
+  const labels = scenario.caseId === 'vireon' ? ['Commit to SEA', 'Gate SEA rollout', 'Revisit US'] : ['Proceed', 'Pilot', 'Wait'];
   const brief = scenario.aiBrief;
-  return `# Decision brief: ${scenario.move}\n\n${brief.summary}\n\n## Plan rehearsed\n${list(scenario.rounds.map(r => `Round ${r.round}: ${r.responseTitle} — ${r.responseNote}`))}\n\n## Compare alternatives\n${comparison.rows.map(r => `### ${r.dimension}\n- Proceed: ${r.A}\n- Pilot: ${r.B}\n- Wait: ${r.C}`).join('\n\n')}\n\n${comparison.question}\n${comparison.rationale}\n\n${[['Risks', brief.risks], ['Opportunities', brief.opportunities], ['Contingencies', brief.contingencies], ['Decision points', brief.decisionPoints], ['Signals to watch', brief.signals], ['Assumptions', scenario.assumptions]].map(([heading, items]) => `## ${heading}\n${list(items)}`).join('\n\n')}\n\nAI-generated hypotheses based on your inputs, not external research or a forecast. Validate assumptions before acting. Send new to begin another rehearsal.`;
+  return `# Decision brief: ${scenario.move}\n\n${brief.summary}\n\n## Plan rehearsed\n${list(scenario.rounds.map(r => `Round ${r.round}: ${r.responseTitle} — ${r.responseNote}`))}\n\n## Compare alternatives\n${comparison.rows.map(r => `### ${r.dimension}\n- ${labels[0]}: ${r.A}\n- ${labels[1]}: ${r.B}\n- ${labels[2]}: ${r.C}`).join('\n\n')}\n\n${comparison.question}\n${comparison.rationale}\n\n${[['Risks', brief.risks], ['Opportunities', brief.opportunities], ['Contingencies', brief.contingencies], ['Decision points', brief.decisionPoints], ['Signals to watch', brief.signals], ['Assumptions', scenario.assumptions]].map(([heading, items]) => `## ${heading}\n${list(items)}`).join('\n\n')}\n\nAI-generated hypotheses based on your inputs, not external research or a forecast. Validate assumptions before acting. Send new to begin another rehearsal.`;
 }
 function setupSummary(scenario) {
   return `Move: ${scenario.move}\nObjective: ${scenario.objective}\nContext: ${scenario.context || 'Not supplied; no company or market facts assumed.'}\nRounds: ${scenario.totalRounds}\nActors: ${scenario.actors.map(a => `${a.name} (${a.side})`).join(', ')}\n\nSend context: ... or objective: ... to refine the setup, rounds: 2/3/4, or actors: followed by a JSON array of {name, side, category, interest}. Send start when ready. Do not share information you are not authorized to send to OpenRouter.`;
@@ -49,7 +50,12 @@ export class Facilitator {
         await this.store.write(key, session);
       }
       if (session?.job?.state === 'running') return { response: 'The rehearsal is still generating. Send status to retrieve the result.', job_id: session.job.id };
-      if (['help', '/help'].includes(lower)) return { response: 'Send your strategic move to frame a rehearsal. Then add context, confirm actors, and send start. After a round choose pilot, commit, wait, or respond: ... . Send status for results, brief after completion, retry after an error, or new to start over.' };
+      if (['vireon', '/vireon', 'load vireon', '/scenario vireon'].includes(lower) && (!session || ['intake', 'setup', 'complete'].includes(session.stage))) {
+        session = { stage: 'setup', scenario: createCaseScenario() };
+        await this.store.write(key, session);
+        return { response: setupSummary(session.scenario) };
+      }
+      if (['help', '/help'].includes(lower)) return { response: 'Send vireon to load the fictional case, or your strategic move to frame a rehearsal. Then add context, confirm actors, and send start. After a round choose pilot, commit, wait, or respond: ... . Send status for results, brief after completion, retry after an error, or new to start over.' };
       if (['new', '/new', 'reset', '/reset'].includes(lower)) {
         await this.store.write(key, { stage: 'intake' });
         return { response: 'What strategic move should the team rehearse? Keep the move concise; we can add context next.' };

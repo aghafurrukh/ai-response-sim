@@ -1,0 +1,970 @@
+{
+  "id": "vireon",
+  "name": "Vireon · 2027 spearhead decision",
+  "asOf": "2026-11-23",
+  "fictional": true,
+  "move": "Invest the €6M 2027 spearhead budget in Southeast Asia while addressing US tariff, delivery and renewal risks.",
+  "objective": "Test the Southeast Asia recommendation against US and staged alternatives; protect delivery, retention and margin without assuming a growth or EBITDA target.",
+  "horizon": "Next 12 months",
+  "totalRounds": 3,
+  "actors": [
+    {
+      "id": "harbor-ridge",
+      "name": "Harbor Ridge",
+      "side": "external",
+      "category": "Distributor",
+      "interest": "Protect US equipment volume, the 23% commission and 3% quarterly growth rebate; address four price-protection requests."
+    },
+    {
+      "id": "customers",
+      "name": "US water and food customers",
+      "side": "external",
+      "category": "Customers",
+      "interest": "Obtain dependable separator delivery, price protection and lifecycle service value."
+    },
+    {
+      "id": "competitor",
+      "name": "Tallgrass Pump Works",
+      "side": "external",
+      "category": "Competitor",
+      "interest": "Defend US market position with local production and shorter lead times."
+    },
+    {
+      "id": "regulator",
+      "name": "Trade and customs authorities",
+      "side": "external",
+      "category": "Regulator",
+      "interest": "Apply product-specific duties and origin rules; US assembly eligibility remains unverified."
+    },
+    {
+      "id": "sales",
+      "name": "Singapore sales and service",
+      "side": "internal",
+      "category": "Sales",
+      "interest": "Grow Southeast Asian dosing-pump demand with sufficient local service and application engineering."
+    },
+    {
+      "id": "finance",
+      "name": "Mikko Saar · Finance",
+      "side": "internal",
+      "category": "Finance",
+      "interest": "Protect margin and challenge the economics of the €6M one-market investment."
+    },
+    {
+      "id": "operations",
+      "name": "Aino Niemi · Operations",
+      "side": "internal",
+      "category": "Operations",
+      "interest": "Protect US separator deliveries despite Brno fitter departures and capacity below the 400-hour gate."
+    },
+    {
+      "id": "services",
+      "name": "Oskari Laine · Services",
+      "side": "internal",
+      "category": "Services",
+      "interest": "Improve US renewal retention without uncontrolled discounts; Q3 list-price renewal reading is 84%."
+    }
+  ],
+  "assumptions": [
+    "Southeast Asian dosing-pump demand must grow at least 8% annually; the 2026 figure is an estimate, not a forecast.",
+    "US tariffs on EU-made pumps remain high; revisit the spearhead choice if effective duty falls below 5%, tariff-end probability exceeds 70%, or price-related lost deals fall below 20%.",
+    "Concentrating €6M in one market must outperform a split allocation; this is unproven."
+  ],
+  "context": "Vireon is fictional: approximately €520M revenue, 11 countries; engineering in Tampere, US separator assembly in Brno, and a Singapore sales/service team. Case date: 23 November 2026. SEA dosing-pump growth is 8–11%; US 5–6%. The proposed €6M SEA budget is €2.5M sales, €1.5M partners/service, €1.2M marketing and €0.8M application engineering. EU-made pumps already pay 15% US duty with a 12% pump surcharge; separator duty rose from 5% to 15% on 1 November. Eleven open separator orders total €6.2M list value; holding list prices reduces margin from 31% to 18%, and four request price protection. Harbor Ridge receives 23% commission and a 3% quarterly volume-growth rebate. Brno recorded 410 US assembly hours on 19 October, 368 actual on 16 November, and plans 376 on 23 November after two fitters leave; the revisit gate is below 400. Q3 service renewals are 16/19 (84% recorded), below the 90% gate; Q4 is incomplete. Effective pump-duty series is 15.0% for November versus a 15.1% sales-note reading on 4 November. Tariff-end probability was 31% on 15 November and is 27% on 23 November. Price caused 30% of October lost US deals, 43% trailing-year, versus 42.9% November month-to-date. No US assembly costs or tariff-origin eligibility are supplied; assembly in the US does not guarantee tariff removal.",
+  "facts": {
+    "company_profile": [
+      {
+        "item": "Company",
+        "value": "Vireon (fictional)",
+        "source": "demo-env"
+      },
+      {
+        "item": "Business",
+        "value": "Industrial pumping and dosing equipment and separators",
+        "source": "demo-env"
+      },
+      {
+        "item": "Customers",
+        "value": "Water utilities and food processors",
+        "source": "demo-env"
+      },
+      {
+        "item": "Revenue",
+        "value": "About EUR 520 million a year",
+        "source": "demo-env"
+      },
+      {
+        "item": "Net revenue calendar 2025 (this dataset)",
+        "value": "EUR 513.8 million",
+        "source": "generated"
+      },
+      {
+        "item": "Net revenue Dec 2025-Nov 2026 (this dataset)",
+        "value": "EUR 526.7 million",
+        "source": "generated"
+      },
+      {
+        "item": "Operations",
+        "value": "11 countries (see sites.csv)",
+        "source": "demo-env"
+      },
+      {
+        "item": "Strategy",
+        "value": "Grow internationally",
+        "source": "demo-env"
+      },
+      {
+        "item": "Plants",
+        "value": "Engineering and final assembly in Tampere, Finland; the Brno plant in Czechia assembles separators for US orders",
+        "source": "demo-env"
+      },
+      {
+        "item": "Southeast Asia",
+        "value": "Sales and service team in Singapore with customers in water treatment and food processing",
+        "source": "demo-env"
+      },
+      {
+        "item": "United States",
+        "value": "Sales through distributor Harbor Ridge (3% rebate on US volume growth); US customers buy lifecycle service contracts",
+        "source": "demo-env"
+      },
+      {
+        "item": "Harbor Ridge commercial model",
+        "value": "Vireon invoices US customers delivered duty paid at list price and is importer of record; Harbor Ridge earns a 23% distributor commission on list value plus the growth rebate",
+        "source": "generated (needed for the tariff brief's 31% -> 18% margin step)"
+      },
+      {
+        "item": "Spearhead market budget 2027",
+        "value": "EUR 6.0 million",
+        "source": "demo-env"
+      },
+      {
+        "item": "Employees end of Oct 2026 (this dataset)",
+        "value": "2120",
+        "source": "generated"
+      },
+      {
+        "item": "Reporting currency",
+        "value": "EUR",
+        "source": "generated"
+      }
+    ],
+    "decisions": [
+      {
+        "decision_id": "renew-service-contracts",
+        "title": "Renew US lifecycle service contracts at list price",
+        "owner": "Oskari Laine",
+        "description": "Renew US lifecycle service contracts at list price without renewal discounts.",
+        "status": "adopted",
+        "decided_on": "2026-06-30",
+        "impact": "medium",
+        "reversibility": "reversible",
+        "rationale": "US renewals held at 94 percent without discounts.",
+        "information_basis": "The service renewal report for the second quarter.",
+        "expected_outcome": "US service contracts renew at list price.",
+        "alternative": "Offer a renewal discount",
+        "alternative_reason": "Trade margin for retention.",
+        "tripwire": "Revisit renewal pricing when fewer than 90 percent of contracts renew.",
+        "tripwire_status_2026_11_23": "Condition met: 84% on 2026-10-16",
+        "source": "demo-env"
+      },
+      {
+        "decision_id": "hold-us-prices",
+        "title": "Hold US list prices through the tariff",
+        "owner": "Jonas Lehto",
+        "description": "Keep US list prices on Tampere-built separators and absorb the US tariff on EU process equipment in the margin.",
+        "status": "adopted",
+        "decided_on": "2026-07-15",
+        "impact": "medium",
+        "reversibility": "reversible",
+        "rationale": "At a 5 percent tariff the US equipment margin absorbs the cost.",
+        "information_basis": "The US trade bulletin and the US margin forecast.",
+        "expected_outcome": "US orders keep their list price through the year.",
+        "alternative": "Add a tariff surcharge to US invoices",
+        "alternative_reason": "Pass the tariff on and protect the margin.",
+        "tripwire": "Revisit US pricing when the tariff reaches 10 percent.",
+        "tripwire_status_2026_11_23": "Fired: 15% on 2026-10-21; response (hold, surcharge or bring US final assembly forward) still open",
+        "source": "demo-env"
+      },
+      {
+        "decision_id": "brno-assembly",
+        "title": "Assemble US separator orders in Brno",
+        "owner": "Aino Niemi",
+        "description": "Assemble the separators of US orders at the Brno plant and keep Tampere for European orders.",
+        "status": "adopted",
+        "decided_on": "2026-09-01",
+        "impact": "medium",
+        "reversibility": "reversible",
+        "rationale": "Brno has trained fitters and capacity for both US separator lines.",
+        "information_basis": "The Brno staffing plan.",
+        "expected_outcome": "Brno assembles every US separator order this quarter.",
+        "alternative": "Assemble US orders in Tampere",
+        "alternative_reason": "Keep final assembly beside engineering.",
+        "tripwire": "Revisit when Brno's assembly hours for US orders fall below 400 a week.",
+        "tripwire_status_2026_11_23": "Armed: last instrument reading 410 on 2026-10-19 (weekly data in brno_assembly_hours_weekly.csv)",
+        "source": "demo-env"
+      },
+      {
+        "decision_id": "spearhead-southeast-asia",
+        "title": "International growth: Southeast Asia as the 2027 spearhead market",
+        "owner": "Demo presenter (sales director)",
+        "description": "Invest next year's EUR 6 million spearhead market budget in Southeast Asia, building on the Singapore team, and do not make the US the spearhead market this year.",
+        "status": "proposed",
+        "decided_on": "2026-11",
+        "impact": "high",
+        "reversibility": "reversible",
+        "rationale": "In the US, the 15% tariff on everything shipped from Europe makes Vireon more expensive than local competitors; in Southeast Asia the Singapore team already has customers and demand keeps growing.",
+        "information_basis": "International growth - spearhead market proposal (November 2026).",
+        "expected_outcome": "Faster revenue growth from one focused market.",
+        "alternative": "Make the US the spearhead market",
+        "alternative_reason": "Market is growing 5-6% a year but tariffs and price position make it hard to compete.",
+        "tripwire": "Revisit if the effective US duty rate on EU dosing-pump imports falls below 5%.",
+        "tripwire_status_2026_11_23": "Armed: 15.1% on 2026-11-04",
+        "source": "demo-env"
+      }
+    ],
+    "assumptions": [
+      {
+        "assumption_id": "us-tariff",
+        "decision_id": "hold-us-prices",
+        "statement": "The US tariff on EU process equipment stays below 10 percent.",
+        "owner": "Mikko Saar",
+        "load_bearing": "yes",
+        "basis": "The US margin forecast absorbs a tariff of up to 10 percent.",
+        "latest_status": "not holding",
+        "source": "demo-env"
+      },
+      {
+        "assumption_id": "brno-hours",
+        "decision_id": "brno-assembly",
+        "statement": "The Brno plant gives at least 400 assembly hours a week to US orders.",
+        "owner": "Aino Niemi",
+        "load_bearing": "yes",
+        "basis": "Two US separator lines need 400 assembly hours a week.",
+        "latest_status": "holding",
+        "source": "demo-env"
+      },
+      {
+        "assumption_id": "renewal-rate",
+        "decision_id": "renew-service-contracts",
+        "statement": "At least 90 percent of US lifecycle service contracts renew at list price.",
+        "owner": "Oskari Laine",
+        "load_bearing": "yes",
+        "basis": "The service renewal report for the second quarter.",
+        "latest_status": "weakened",
+        "source": "demo-env"
+      },
+      {
+        "assumption_id": "sea-demand",
+        "decision_id": "spearhead-southeast-asia",
+        "statement": "Demand for dosing pumps in Southeast Asia keeps growing at least 8% a year.",
+        "owner": "",
+        "load_bearing": "yes",
+        "basis": "Spearhead proposal: market growth 8-11% a year.",
+        "latest_status": "",
+        "source": "demo-env"
+      },
+      {
+        "assumption_id": "us-tariffs-stay-high",
+        "decision_id": "spearhead-southeast-asia",
+        "statement": "US tariffs on EU-made pumps stay high, which limits Vireon's ability to compete against local US players.",
+        "owner": "",
+        "load_bearing": "yes",
+        "basis": "Spearhead proposal: 15% tariff, 12% surcharge, 40-45% of lost US deals lost on price.",
+        "latest_status": "holding",
+        "source": "demo-env"
+      },
+      {
+        "assumption_id": "one-market-focus",
+        "decision_id": "spearhead-southeast-asia",
+        "statement": "Putting the whole 6 million and Vireon's effort behind one market grows revenue faster than splitting it between two.",
+        "owner": "",
+        "load_bearing": "yes",
+        "basis": "Spearhead proposal.",
+        "latest_status": "",
+        "source": "demo-env"
+      }
+    ],
+    "instruments": [
+      {
+        "instrument_id": "tariff-rate",
+        "assumption_id": "us-tariff",
+        "question": "What tariff does the US charge on EU process equipment?",
+        "look_at": "The US trade bulletin",
+        "unit": "percent",
+        "cadence": "every 31 days",
+        "holding": "below 10",
+        "weakened": "10 to 15",
+        "not_holding": "15 or more",
+        "revisit_when": "Tariff reaches 10%",
+        "data_file": "tariff_schedule.csv",
+        "source": "demo-env"
+      },
+      {
+        "instrument_id": "brno-assembly-hours",
+        "assumption_id": "brno-hours",
+        "question": "How many assembly hours a week does the Brno plant give to US orders?",
+        "look_at": "The Brno weekly staffing plan",
+        "unit": "hours per week",
+        "cadence": "every 31 days",
+        "holding": "400 or more",
+        "weakened": "300 to 400",
+        "not_holding": "below 300",
+        "revisit_when": "Below 400 hours a week",
+        "data_file": "brno_assembly_hours_weekly.csv",
+        "source": "demo-env"
+      },
+      {
+        "instrument_id": "renewals",
+        "assumption_id": "renewal-rate",
+        "question": "What share of US lifecycle service contracts renewed at list price?",
+        "look_at": "The quarterly service renewal report",
+        "unit": "percent",
+        "cadence": "every 31 days",
+        "holding": "90 or more",
+        "weakened": "80 to 90",
+        "not_holding": "below 80",
+        "revisit_when": "Fewer than 90% renew",
+        "data_file": "us_service_renewals_quarterly.csv",
+        "source": "demo-env"
+      },
+      {
+        "instrument_id": "us-duty-rate",
+        "assumption_id": "us-tariffs-stay-high",
+        "question": "Effective US duty rate on EU dosing-pump imports",
+        "look_at": "USITC import data, public",
+        "unit": "percent of customs value",
+        "cadence": "monthly",
+        "holding": "12 or more",
+        "weakened": "6 to 12",
+        "not_holding": "below 6",
+        "revisit_when": "Below 5% (proposal)",
+        "data_file": "us_duty_rate_eu_dosing_pumps_monthly.csv",
+        "source": "demo-env"
+      },
+      {
+        "instrument_id": "tariffs-end-probability",
+        "assumption_id": "us-tariffs-stay-high",
+        "question": "Probability that US tariffs on EU goods end within 12 months",
+        "look_at": "Prediction market price, public",
+        "unit": "percent probability",
+        "cadence": "daily",
+        "holding": "below 40",
+        "weakened": "40 to 70",
+        "not_holding": "70 or more",
+        "revisit_when": "Above 70% (proposal)",
+        "data_file": "us_tariffs_end_probability_daily.csv",
+        "source": "demo-env"
+      },
+      {
+        "instrument_id": "lost-on-price",
+        "assumption_id": "us-tariffs-stay-high",
+        "question": "Share of lost US deals with price as the loss reason",
+        "look_at": "Joint pipeline with Harbor Ridge, internal",
+        "unit": "percent of lost deals",
+        "cadence": "monthly",
+        "holding": "35 or more",
+        "weakened": "25 to 35",
+        "not_holding": "below 25",
+        "revisit_when": "Below 20% (proposal)",
+        "data_file": "us_lost_deals_price_share_monthly.csv",
+        "source": "demo-env"
+      }
+    ],
+    "instrument_readings": [
+      {
+        "instrument_id": "renewals",
+        "read_at": "2026-07-06",
+        "value": "94",
+        "outcome": "holding",
+        "rationale": "17 of 18 contracts renewed.",
+        "evidence": "Service renewal report, second quarter",
+        "source": "demo-env"
+      },
+      {
+        "instrument_id": "tariff-rate",
+        "read_at": "2026-08-03",
+        "value": "5",
+        "outcome": "holding",
+        "rationale": "The tariff is 5 percent.",
+        "evidence": "US trade bulletin, August",
+        "source": "demo-env"
+      },
+      {
+        "instrument_id": "brno-assembly-hours",
+        "read_at": "2026-09-14",
+        "value": "480",
+        "outcome": "holding",
+        "rationale": "Brno is fully staffed.",
+        "evidence": "Brno staffing plan, September",
+        "source": "demo-env"
+      },
+      {
+        "instrument_id": "renewals",
+        "read_at": "2026-10-16",
+        "value": "84",
+        "outcome": "weakened",
+        "rationale": "Three of 19 contracts asked for a discount and lapsed.",
+        "evidence": "Service renewal report, third quarter",
+        "source": "demo-env"
+      },
+      {
+        "instrument_id": "brno-assembly-hours",
+        "read_at": "2026-10-19",
+        "value": "410",
+        "outcome": "holding",
+        "rationale": "Two fitters leave Brno in November.",
+        "evidence": "Brno staffing plan, October",
+        "source": "demo-env"
+      },
+      {
+        "instrument_id": "tariff-rate",
+        "read_at": "2026-10-21",
+        "value": "15",
+        "outcome": "not holding",
+        "rationale": "The US raises the tariff to 15 percent from November.",
+        "evidence": "US trade bulletin, October",
+        "source": "demo-env"
+      },
+      {
+        "instrument_id": "us-duty-rate",
+        "read_at": "2026-11-04",
+        "value": "15.1",
+        "outcome": "holding",
+        "rationale": "Read from the sales notes.",
+        "evidence": "Sales notes",
+        "source": "demo-env"
+      },
+      {
+        "instrument_id": "tariffs-end-probability",
+        "read_at": "2026-11-04",
+        "value": "29",
+        "outcome": "holding",
+        "rationale": "Read from the sales notes.",
+        "evidence": "Sales notes",
+        "source": "demo-env"
+      },
+      {
+        "instrument_id": "lost-on-price",
+        "read_at": "2026-11-04",
+        "value": "30",
+        "outcome": "weakened",
+        "rationale": "Read from the sales notes (October).",
+        "evidence": "Sales notes",
+        "source": "demo-env"
+      },
+      {
+        "instrument_id": "tariffs-end-probability",
+        "read_at": "2026-11-15",
+        "value": "31",
+        "outcome": "holding",
+        "rationale": "Prediction market price.",
+        "evidence": "Demo series",
+        "source": "demo-env"
+      }
+    ],
+    "spearhead_budget": [
+      {
+        "use": "Sales team expansion in Singapore, Jakarta and Ho Chi Minh City",
+        "eur_m": "2.5",
+        "source": "demo-env"
+      },
+      {
+        "use": "Distributor partnerships and service network",
+        "eur_m": "1.5",
+        "source": "demo-env"
+      },
+      {
+        "use": "Marketing and regional trade fairs",
+        "eur_m": "1.2",
+        "source": "demo-env"
+      },
+      {
+        "use": "Application engineering for local water utilities",
+        "eur_m": "0.8",
+        "source": "demo-env"
+      },
+      {
+        "use": "Total",
+        "eur_m": "6.0",
+        "source": "demo-env"
+      }
+    ],
+    "spearhead_market_comparison": [
+      {
+        "attribute": "Market growth for dosing pumps",
+        "southeast_asia": "8-11% a year",
+        "united_states": "5-6% a year",
+        "source": "demo-env"
+      },
+      {
+        "attribute": "Existing presence",
+        "southeast_asia": "Sales and service team in Singapore",
+        "united_states": "Distribution through Harbor Ridge",
+        "source": "demo-env"
+      },
+      {
+        "attribute": "Tariff on pumps shipped from Europe",
+        "southeast_asia": "0-5% under trade agreements",
+        "united_states": "15% on EU-made pumps",
+        "source": "demo-env"
+      },
+      {
+        "attribute": "Price position against local competitors",
+        "southeast_asia": "At par",
+        "united_states": "12% surcharge on the US price list to cover the tariff",
+        "source": "demo-env"
+      },
+      {
+        "attribute": "Lost deals with price as the reason",
+        "southeast_asia": "-",
+        "united_states": "40-45% of lost deals (Harbor Ridge pipeline)",
+        "source": "demo-env"
+      }
+    ],
+    "us_separator_orders_open": [
+      {
+        "order_id": "US-SEP-2601",
+        "customer_id": "C0045",
+        "customer_name": "Juniper Reach Poultry Processing",
+        "segment": "Food processor",
+        "state": "MO",
+        "order_date": "2026-06-12",
+        "order_value_eur_list": "606000",
+        "distributor_commission_eur": "139380",
+        "net_revenue_eur": "466620",
+        "cost_of_goods_ex_duty_eur": "286649",
+        "assembly_site": "Brno",
+        "assembly_hours_planned": "820",
+        "planned_ship_date": "2026-11-30",
+        "status": "in final assembly",
+        "duty_at_5pct_eur": "30300",
+        "duty_at_15pct_eur": "90900",
+        "margin_pct_at_5pct": "32.1",
+        "margin_pct_at_15pct": "19.1",
+        "price_protection_requested": "yes",
+        "source": "generated (totals demo-env: 11 orders, EUR 6.2M, 31%->18%, 4 ask for price protection)"
+      },
+      {
+        "order_id": "US-SEP-2602",
+        "customer_id": "C0058",
+        "customer_name": "Jessamine Bend Municipal Water District",
+        "segment": "Water utility",
+        "state": "WI",
+        "order_date": "2026-06-26",
+        "order_value_eur_list": "506000",
+        "distributor_commission_eur": "116380",
+        "net_revenue_eur": "389620",
+        "cost_of_goods_ex_duty_eur": "247769",
+        "assembly_site": "Brno",
+        "assembly_hours_planned": "870",
+        "planned_ship_date": "2026-12-11",
+        "status": "in assembly",
+        "duty_at_5pct_eur": "25300",
+        "duty_at_15pct_eur": "75900",
+        "margin_pct_at_5pct": "29.9",
+        "margin_pct_at_15pct": "16.9",
+        "price_protection_requested": "no",
+        "source": "generated (totals demo-env: 11 orders, EUR 6.2M, 31%->18%, 4 ask for price protection)"
+      },
+      {
+        "order_id": "US-SEP-2603",
+        "customer_id": "C0006",
+        "customer_name": "Brindlemoor Regional Water Utility",
+        "segment": "Water utility",
+        "state": "MO",
+        "order_date": "2026-07-08",
+        "order_value_eur_list": "619000",
+        "distributor_commission_eur": "142370",
+        "net_revenue_eur": "476630",
+        "cost_of_goods_ex_duty_eur": "296006",
+        "assembly_site": "Brno",
+        "assembly_hours_planned": "620",
+        "planned_ship_date": "2026-12-18",
+        "status": "in assembly",
+        "duty_at_5pct_eur": "30950",
+        "duty_at_15pct_eur": "92850",
+        "margin_pct_at_5pct": "31.4",
+        "margin_pct_at_15pct": "18.4",
+        "price_protection_requested": "yes",
+        "source": "generated (totals demo-env: 11 orders, EUR 6.2M, 31%->18%, 4 ask for price protection)"
+      },
+      {
+        "order_id": "US-SEP-2604",
+        "customer_id": "C0059",
+        "customer_name": "Juniper Reach Wastewater Commission",
+        "segment": "Water utility",
+        "state": "CA",
+        "order_date": "2026-07-21",
+        "order_value_eur_list": "496000",
+        "distributor_commission_eur": "114080",
+        "net_revenue_eur": "381920",
+        "cost_of_goods_ex_duty_eur": "237426",
+        "assembly_site": "Brno",
+        "assembly_hours_planned": "780",
+        "planned_ship_date": "2027-01-15",
+        "status": "in assembly",
+        "duty_at_5pct_eur": "24800",
+        "duty_at_15pct_eur": "74400",
+        "margin_pct_at_5pct": "31.3",
+        "margin_pct_at_15pct": "18.4",
+        "price_protection_requested": "yes",
+        "source": "generated (totals demo-env: 11 orders, EUR 6.2M, 31%->18%, 4 ask for price protection)"
+      },
+      {
+        "order_id": "US-SEP-2605",
+        "customer_id": "C0017",
+        "customer_name": "Rushholt Produce Packers",
+        "segment": "Food processor",
+        "state": "OH",
+        "order_date": "2026-08-05",
+        "order_value_eur_list": "530000",
+        "distributor_commission_eur": "121900",
+        "net_revenue_eur": "408100",
+        "cost_of_goods_ex_duty_eur": "267591",
+        "assembly_site": "Brno",
+        "assembly_hours_planned": "740",
+        "planned_ship_date": "2027-01-29",
+        "status": "scheduled",
+        "duty_at_5pct_eur": "26500",
+        "duty_at_15pct_eur": "79500",
+        "margin_pct_at_5pct": "27.9",
+        "margin_pct_at_15pct": "14.9",
+        "price_protection_requested": "yes",
+        "source": "generated (totals demo-env: 11 orders, EUR 6.2M, 31%->18%, 4 ask for price protection)"
+      },
+      {
+        "order_id": "US-SEP-2606",
+        "customer_id": "C0054",
+        "customer_name": "Hollinwick Produce Packers",
+        "segment": "Food processor",
+        "state": "MI",
+        "order_date": "2026-08-19",
+        "order_value_eur_list": "467000",
+        "distributor_commission_eur": "107410",
+        "net_revenue_eur": "359590",
+        "cost_of_goods_ex_duty_eur": "227039",
+        "assembly_site": "Brno",
+        "assembly_hours_planned": "580",
+        "planned_ship_date": "2027-02-05",
+        "status": "scheduled",
+        "duty_at_5pct_eur": "23350",
+        "duty_at_15pct_eur": "70050",
+        "margin_pct_at_5pct": "30.4",
+        "margin_pct_at_15pct": "17.4",
+        "price_protection_requested": "no",
+        "source": "generated (totals demo-env: 11 orders, EUR 6.2M, 31%->18%, 4 ask for price protection)"
+      },
+      {
+        "order_id": "US-SEP-2607",
+        "customer_id": "C0014",
+        "customer_name": "Sedgewick Reach Produce Packers",
+        "segment": "Food processor",
+        "state": "IA",
+        "order_date": "2026-08-28",
+        "order_value_eur_list": "476000",
+        "distributor_commission_eur": "109480",
+        "net_revenue_eur": "366520",
+        "cost_of_goods_ex_duty_eur": "224791",
+        "assembly_site": "Brno",
+        "assembly_hours_planned": "750",
+        "planned_ship_date": "2027-02-19",
+        "status": "scheduled",
+        "duty_at_5pct_eur": "23800",
+        "duty_at_15pct_eur": "71400",
+        "margin_pct_at_5pct": "32.2",
+        "margin_pct_at_15pct": "19.2",
+        "price_protection_requested": "no",
+        "source": "generated (totals demo-env: 11 orders, EUR 6.2M, 31%->18%, 4 ask for price protection)"
+      },
+      {
+        "order_id": "US-SEP-2608",
+        "customer_id": "C0099",
+        "customer_name": "Hazelwick Municipal Water District",
+        "segment": "Water utility",
+        "state": "MO",
+        "order_date": "2026-09-09",
+        "order_value_eur_list": "674000",
+        "distributor_commission_eur": "155020",
+        "net_revenue_eur": "518980",
+        "cost_of_goods_ex_duty_eur": "321355",
+        "assembly_site": "Brno",
+        "assembly_hours_planned": "810",
+        "planned_ship_date": "2027-02-26",
+        "status": "scheduled",
+        "duty_at_5pct_eur": "33700",
+        "duty_at_15pct_eur": "101100",
+        "margin_pct_at_5pct": "31.6",
+        "margin_pct_at_15pct": "18.6",
+        "price_protection_requested": "no",
+        "source": "generated (totals demo-env: 11 orders, EUR 6.2M, 31%->18%, 4 ask for price protection)"
+      },
+      {
+        "order_id": "US-SEP-2609",
+        "customer_id": "C0102",
+        "customer_name": "Mistlewick Wastewater Commission",
+        "segment": "Water utility",
+        "state": "IL",
+        "order_date": "2026-09-23",
+        "order_value_eur_list": "481000",
+        "distributor_commission_eur": "110630",
+        "net_revenue_eur": "370370",
+        "cost_of_goods_ex_duty_eur": "235154",
+        "assembly_site": "Brno",
+        "assembly_hours_planned": "830",
+        "planned_ship_date": "2027-03-12",
+        "status": "scheduled",
+        "duty_at_5pct_eur": "24050",
+        "duty_at_15pct_eur": "72150",
+        "margin_pct_at_5pct": "30.0",
+        "margin_pct_at_15pct": "17.0",
+        "price_protection_requested": "no",
+        "source": "generated (totals demo-env: 11 orders, EUR 6.2M, 31%->18%, 4 ask for price protection)"
+      },
+      {
+        "order_id": "US-SEP-2610",
+        "customer_id": "C0082",
+        "customer_name": "Kestrelmere Beverage Company",
+        "segment": "Food processor",
+        "state": "GA",
+        "order_date": "2026-10-07",
+        "order_value_eur_list": "618000",
+        "distributor_commission_eur": "142140",
+        "net_revenue_eur": "475860",
+        "cost_of_goods_ex_duty_eur": "296482",
+        "assembly_site": "Brno",
+        "assembly_hours_planned": "740",
+        "planned_ship_date": "2027-03-19",
+        "status": "scheduled",
+        "duty_at_5pct_eur": "30900",
+        "duty_at_15pct_eur": "92700",
+        "margin_pct_at_5pct": "31.2",
+        "margin_pct_at_15pct": "18.2",
+        "price_protection_requested": "no",
+        "source": "generated (totals demo-env: 11 orders, EUR 6.2M, 31%->18%, 4 ask for price protection)"
+      },
+      {
+        "order_id": "US-SEP-2611",
+        "customer_id": "C0083",
+        "customer_name": "Hollinwick Poultry Processing",
+        "segment": "Food processor",
+        "state": "WI",
+        "order_date": "2026-10-14",
+        "order_value_eur_list": "727000",
+        "distributor_commission_eur": "167210",
+        "net_revenue_eur": "559790",
+        "cost_of_goods_ex_duty_eur": "343798",
+        "assembly_site": "Brno",
+        "assembly_hours_planned": "580",
+        "planned_ship_date": "2027-03-26",
+        "status": "scheduled",
+        "duty_at_5pct_eur": "36350",
+        "duty_at_15pct_eur": "109050",
+        "margin_pct_at_5pct": "32.1",
+        "margin_pct_at_15pct": "19.1",
+        "price_protection_requested": "no",
+        "source": "generated (totals demo-env: 11 orders, EUR 6.2M, 31%->18%, 4 ask for price protection)"
+      }
+    ],
+    "incentive_plan_2027": [
+      {
+        "component": "Sales leadership bonus",
+        "who": "Sales director",
+        "terms": "Annual bonus weighted 60% on US bookings growth through Harbor Ridge and 40% on group bookings growth",
+        "source": "demo-env"
+      },
+      {
+        "component": "US entry bonus",
+        "who": "Sales director",
+        "terms": "One-time bonus of three months' salary when Vireon opens its own US sales office in 2027",
+        "source": "demo-env"
+      },
+      {
+        "component": "New-market accelerator",
+        "who": "Regional sales teams",
+        "terms": "1.5x commission applies only to bookings in North America",
+        "source": "demo-env"
+      },
+      {
+        "component": "Southeast Asia quotas",
+        "who": "Singapore, Jakarta and Ho Chi Minh City teams",
+        "terms": "Flat quotas with standard commission and no new-market accelerator",
+        "source": "demo-env"
+      },
+      {
+        "component": "Southeast Asia new hires",
+        "who": "New hires in Southeast Asia",
+        "terms": "No commission in the first six months",
+        "source": "demo-env"
+      },
+      {
+        "component": "Executive long-term incentive",
+        "who": "Leadership team",
+        "terms": "Share awards vest only when the Americas reach 25% of group revenue by end of 2028; Southeast Asia revenue does not count",
+        "source": "demo-env"
+      },
+      {
+        "component": "Distributor rebate",
+        "who": "Harbor Ridge",
+        "terms": "3% rebate on US volume growth, paid from the international growth budget",
+        "source": "demo-env"
+      },
+      {
+        "component": "Review",
+        "who": "Leadership team",
+        "terms": "Reviewed each December; changed only at the start of a fiscal year",
+        "source": "demo-env"
+      }
+    ]
+  },
+  "observations": [
+    {
+      "id": "tariff-rate",
+      "label": "US separator tariff",
+      "value": 15,
+      "unit": "%",
+      "period": "2026-11-01",
+      "source": "tariff_schedule.csv",
+      "basis": "Effective tariff; demo-env",
+      "operator": ">=",
+      "threshold": 10,
+      "assumptionStatus": "Not holding",
+      "history": "5% from August; 15% announced 21 October, effective 1 November."
+    },
+    {
+      "id": "brno-assembly-hours",
+      "label": "Brno US assembly capacity",
+      "value": 376,
+      "unit": "hours/week",
+      "period": "2026-11-23",
+      "source": "brno_assembly_hours_weekly.csv",
+      "basis": "Current-week plan; generated",
+      "operator": "<",
+      "threshold": 400,
+      "assumptionStatus": "Weakened",
+      "history": "410 actual on 19 October; 368 actual on 16 November; 376 is planned, not delivered."
+    },
+    {
+      "id": "renewals",
+      "label": "US list-price renewals",
+      "value": 84,
+      "unit": "%",
+      "period": "2026-Q3",
+      "source": "us_service_renewals_quarterly.csv",
+      "basis": "Completed quarter; recorded reading; demo-env",
+      "operator": "<",
+      "threshold": 90,
+      "assumptionStatus": "Weakened",
+      "history": "16 of 19 = 84.2%, recorded as 84%; Q2 94%; Q4 incomplete."
+    },
+    {
+      "id": "us-duty-rate",
+      "label": "Effective US pump duty",
+      "value": 15,
+      "unit": "%",
+      "period": "2026-11",
+      "source": "us_duty_rate_eu_dosing_pumps_monthly.csv",
+      "basis": "Monthly mock series; demo-env",
+      "operator": "<",
+      "threshold": 5,
+      "assumptionStatus": "Holding",
+      "history": "Sales-note instrument reading: 15.1% on 4 November; series: 15.0%. Keep both sources distinct."
+    },
+    {
+      "id": "tariffs-end-probability",
+      "label": "Tariff-end probability",
+      "value": 27,
+      "unit": "%",
+      "period": "2026-11-23",
+      "source": "us_tariffs_end_probability_daily.csv",
+      "basis": "Prediction-market mock observation; generated",
+      "operator": ">",
+      "threshold": 70,
+      "assumptionStatus": "Holding",
+      "history": "31% on 15 November; 27% on 23 November. A market price is not a guaranteed outcome."
+    },
+    {
+      "id": "lost-on-price",
+      "label": "US deals lost on price",
+      "value": 30,
+      "unit": "%",
+      "period": "2026-10",
+      "source": "us_lost_deals_price_share_monthly.csv",
+      "basis": "Latest completed month; demo-env",
+      "operator": "<",
+      "threshold": 20,
+      "assumptionStatus": "Weakened",
+      "history": "October: 30%; trailing-year: 43%; November month-to-date: 42.9%, not a completed month."
+    },
+    {
+      "id": "sea-demand",
+      "label": "SEA dosing-pump demand growth",
+      "value": 10.4,
+      "unit": "%",
+      "period": "2026E",
+      "source": "dosing_pump_market_annual.csv",
+      "basis": "Annual estimate; generated",
+      "operator": "<",
+      "threshold": 8,
+      "assumptionStatus": "Holding · estimated",
+      "history": "2025 growth: 9.2%; proposal range 8–11%; 2026E is an estimate."
+    }
+  ],
+  "responseOptions": [
+    {
+      "id": "commit",
+      "title": "Commit €6M to Southeast Asia",
+      "description": "Fund the full SEA proposal; separately review US pricing, restore Brno capacity and address renewal losses.",
+      "tone": "blue"
+    },
+    {
+      "id": "pilot",
+      "title": "Gate the Southeast Asia rollout",
+      "description": "Stage the €6M ceiling behind demand and service milestones; validate US pricing exceptions before scaling.",
+      "tone": "green"
+    },
+    {
+      "id": "learn",
+      "title": "Revisit the US alternative",
+      "description": "Defer the spearhead commitment to test US competitiveness and assembly feasibility; do not assume tariff relief.",
+      "tone": "sand"
+    }
+  ],
+  "comparison": {
+    "Objective": [
+      "Build SEA coverage with full focus.",
+      "Test SEA demand and coverage before releasing further budget.",
+      "Assess whether a US spearhead can outperform SEA."
+    ],
+    "Customer response": [
+      "SEA buyers may welcome coverage; US accounts still need protection.",
+      "Local pilots can test service credibility and US exception terms.",
+      "US price sensitivity and retention need direct validation."
+    ],
+    "Financial pressure": [
+      "€6M allocation; US separator margin remains exposed at 18% if prices hold.",
+      "Limit initial commitments within €6M; milestone economics remain unproven.",
+      "Preserve budget temporarily; US assembly costs are unknown."
+    ],
+    "Operational load": [
+      "Expand SEA while Brno is below the 400-hour gate.",
+      "Sequence hiring and service capacity; restore Brno delivery capacity.",
+      "Validate US assembly options without neglecting current Brno orders."
+    ],
+    "Regulatory exposure": [
+      "SEA tariffs 0–5%; product-specific compliance still needs checking.",
+      "Verify rules at each rollout gate; EU-made US goods remain exposed.",
+      "US origin and assembly rules need qualified review; no guaranteed duty removal."
+    ],
+    "Execution complexity": [
+      "Sales, partners, marketing and engineering need joint ownership.",
+      "Milestone owners must prevent a pilot becoming an uncontrolled commitment.",
+      "Trade, operations and distribution feasibility studies add coordination."
+    ],
+    "Key uncertainty": [
+      "Does concentrating €6M outperform splitting it?",
+      "Are pilot demand and service results representative?",
+      "Can US economics improve enough to justify delaying SEA?"
+    ]
+  }
+}

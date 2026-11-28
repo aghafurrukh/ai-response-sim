@@ -32,7 +32,7 @@ The server binds `0.0.0.0:$PORT`, offers side-effect-free `GET /health`, and acc
 
 ## Rehearsal conversation
 
-1. Send a concise strategic move (up to 200 characters).
+1. Send `vireon` (or `load vireon`) to load the fictional 23 November 2026 Vireon case, or send a concise strategic move (up to 200 characters).
 2. Optionally send `context: ...`, `objective: ...`, `rounds: 2` (2–4 supported), or `actors: [...]` (2–10 profiles). An actor has `name`, `side` (`internal` / `external`), `category`, `interest`.
 3. Review the provisional actor list and send `start`.
 4. Generation is acknowledged immediately with a job ID. Send `status` to retrieve results. This meets Maritime's 30-second chat reply contract without assuming inference finishes in that time.
@@ -69,7 +69,7 @@ maritime deploy atenos-strategy-agent --source github --repo https://github.com/
 
 ### Archive upload (no GitHub required)
 
-Create a source-only ZIP containing `Dockerfile`, `agent/*.mjs`, and `src/lib/simulation-core.mjs`, maintaining these paths. Exclude secrets, tests, `.git`, dependencies, dashboard files, and saved sessions. Maritime's ZIP upload does not apply `.dockerignore`.
+Create a source-only ZIP containing `Dockerfile`, `agent/*.mjs`, `src/lib/simulation-core.mjs`, `src/lib/vireon-case.mjs`, and `src/lib/vireon.json`, maintaining these paths. Exclude secrets, tests, `.git`, dependencies, other dashboard files, and saved sessions. Maritime's ZIP upload does not apply `.dockerignore`.
 
 The documented API supports:
 

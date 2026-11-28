@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { ATENOS_MARKUP } from "@/legacy/markup";
+import * as Vireon from "@/lib/vireon-case.mjs";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -36,9 +37,10 @@ function loadScript(src: string) {
 
 function Index() {
   useEffect(() => {
-    const w = window as unknown as { __atenosBooted?: boolean };
+    const w = window as unknown as { __atenosBooted?: boolean; AtenosVireon?: typeof Vireon };
     if (w.__atenosBooted) return;
     w.__atenosBooted = true;
+    w.AtenosVireon = Vireon;
     // The original vanilla app drives the markup by element ids.
     loadScript("/legacy/simulation.js")
       .then(() => loadScript("/legacy/app.js"))

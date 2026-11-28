@@ -1,8 +1,8 @@
 (function (root, factory) {
-  const model = factory();
+  const model = factory(root?.AtenosVireon);
   if (typeof module === 'object' && module.exports) module.exports = model;
   if (root) root.AtenosSimulation = model;
-})(typeof window !== 'undefined' ? window : globalThis, function () {
+})(typeof window !== 'undefined' ? window : globalThis, function (Vireon) {
   'use strict';
 
   const DEFAULT_ACTORS = [
@@ -22,6 +22,7 @@
   const clone = value => JSON.parse(JSON.stringify(value));
 
   function createScenario(input = {}) {
+    if (input.caseId === 'vireon') return { ...Vireon.createCaseScenario(), ...clone(input), caseId: 'vireon', rounds: [], status: 'ready' };
     const actors = (input.actors && input.actors.length ? input.actors : DEFAULT_ACTORS).map((actor, i) => ({
       id: String(actor.id || `actor-${i + 1}`), name: String(actor.name || `Actor ${i + 1}`).trim(),
       side: actor.side === 'internal' ? 'internal' : 'external', category: String(actor.category || 'Stakeholder'),
@@ -68,6 +69,7 @@
   function generateRound(scenario, roundIndex) {
     if (!scenario || !Array.isArray(scenario.actors) || scenario.actors.length < 2) throw new Error('A scenario needs at least two named actors.');
     if (roundIndex < 0 || roundIndex >= scenario.totalRounds) throw new Error('This round is outside the configured simulation.');
+    if (scenario.caseId === 'vireon') return Vireon.generateCaseRound(scenario, roundIndex);
     const prev = scenario.rounds[roundIndex - 1];
     const reactions = scenario.actors.map(actor => reactionFor(actor, scenario, roundIndex, prev && prev.responseId));
     const external = reactions.filter(r => r.side === 'external');
@@ -113,6 +115,7 @@
   }
 
   function buildBrief(scenario) {
+    const caseOutput = scenario.caseId === 'vireon' ? Vireon.caseBrief(scenario) : {};
     const rounds = scenario.rounds || [];
     const risks = [...new Set(rounds.flatMap(round => round.risks || []))].slice(0, 5);
     const opportunities = [...new Set(rounds.flatMap(round => round.opportunities || []))].slice(0, 4);
@@ -129,7 +132,7 @@
       'Delivery readiness: named owners, capacity and support coverage for the proposed scope (check before each gate).',
       'Local requirements: written confirmation from qualified local expertise before any market commitment.'
     ];
-    return { title: scenario.move, objective: scenario.objective || 'Clarify what evidence supports the move.', horizon: scenario.horizon, completedRounds: rounds.length, selectedResponses: responses, risks: risks.length ? risks : ['Validate demand, delivery capacity and applicable requirements before committing.'], opportunities: opportunities.length ? opportunities : ['Use focused discovery to resolve the highest-impact uncertainty.'], contingencies: ['If customer evidence is weak, narrow the scope or defer the next investment.', 'If delivery capacity is constrained, stage the rollout and assign accountable owners.', 'If local requirements change the economics or timing, revisit the move before expanding.'], decisionPoints, signals, assumptions: scenario.assumptions, finalWorld: last ? last.worldState : scenario.currentWorld, caveat: 'Scenario hypotheses based on synthetic demo logic. No external research or company-specific facts were used.' };
+    return { title: scenario.move, objective: scenario.objective || 'Clarify what evidence supports the move.', horizon: scenario.horizon, completedRounds: rounds.length, selectedResponses: responses, risks: risks.length ? risks : ['Validate demand, delivery capacity and applicable requirements before committing.'], opportunities: opportunities.length ? opportunities : ['Use focused discovery to resolve the highest-impact uncertainty.'], contingencies: ['If customer evidence is weak, narrow the scope or defer the next investment.', 'If delivery capacity is constrained, stage the rollout and assign accountable owners.', 'If local requirements change the economics or timing, revisit the move before expanding.'], decisionPoints, signals, assumptions: scenario.assumptions, finalWorld: last ? last.worldState : scenario.currentWorld, caveat: 'Scenario hypotheses based on synthetic demo logic. No external research or company-specific facts were used.', ...caseOutput };
   }
 
   function validateScenario(value) {
