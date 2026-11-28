@@ -31,5 +31,11 @@ use the editor.
 
 ## Atenos migration
 - The UI is the original vanilla app: markup in src/legacy/markup.ts, scripts in public/legacy/*.js, CSS in src/legacy/*.css; index.tsx injects markup and loads the scripts. Why: verbatim port keeps behaviour identical; edit those files rather than rewriting in React unless asked.
-- AI calls go through src/lib/ai-engine.server.ts via the Lovable AI Gateway (openai/gpt-6-astra, JSON output); the engine accepts an injectable `complete` for tests. Why: replaces the old MODEL_API_KEY provider.
+- Dashboard AI calls go through src/lib/ai-engine.server.ts via Lovable AI Gateway; provider-independent logic lives in src/lib/simulation-core.mjs with injectable completion. Why: preserve dashboard behavior while sharing the rehearsal engine with the external agent.
 - Rehearsal state stays in browser localStorage, as in the source (no accounts). Why: source app was stateless by design.
+
+## Maritime agent
+- Keep the standalone Node HTTP adapter under agent/ outside the TanStack import graph; the root Dockerfile packages only the adapter and shared engine. Why: Maritime has a full Node runtime while Lovable uses Workers.
+- Maritime uses OpenRouter server-side credentials and atomic per-conversation files under /data; dashboard browser storage remains separate. Why: durable agent sessions must not change the original dashboard's stateless design.
+- Acknowledge chat jobs before model generation, checkpoint results, and require explicit retries after errors or interrupted jobs. Why: the Maritime chat deadline is shorter than multi-actor inference and uncertain calls must not be replayed silently.
+- Keep the agent's /chat private behind Maritime's authenticated front door, not a public web-agent URL; never persist or prompt transient context. Why: conversation identifiers alone are not authentication.

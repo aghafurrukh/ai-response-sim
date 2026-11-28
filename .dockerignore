@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!agent/
+!agent/**
+!src/
+!src/lib/
+!src/lib/simulation-core.mjs
+agent/**/.env*
+agent/**/node_modules
+agent/**/data
