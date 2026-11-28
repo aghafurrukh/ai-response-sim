@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Atenos migration
+- The UI is the original vanilla app: markup in src/legacy/markup.ts, scripts in public/legacy/*.js, CSS in src/legacy/*.css; index.tsx injects markup and loads the scripts. Why: verbatim port keeps behaviour identical; edit those files rather than rewriting in React unless asked.
+- AI calls go through src/lib/ai-engine.server.ts via the Lovable AI Gateway (openai/gpt-6-astra, JSON output); the engine accepts an injectable `complete` for tests. Why: replaces the old MODEL_API_KEY provider.
+- Rehearsal state stays in browser localStorage, as in the source (no accounts). Why: source app was stateless by design.

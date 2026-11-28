@@ -1,0 +1,8 @@
+[
+ {"capability":"code","source":"vanilla HTML/CSS/JS + Node http server","outcome":"migrate","status":"verified","next_action":"none"},
+ {"capability":"schema/records","source":"none (browser localStorage only)","outcome":"not applicable","status":"verified","next_action":"none"},
+ {"capability":"auth","source":"none","outcome":"not applicable","status":"verified","next_action":"none"},
+ {"capability":"AI provider","source":"OpenAI-compatible API via MODEL_API_KEY","outcome":"replaced with Lovable AI Gateway (no key needed)","status":"verified","next_action":"none"},
+ {"capability":"public endpoints","source":"/api/health, /api/simulation/{round,compare,brief}","outcome":"preserved as server routes","status":"verified","next_action":"none"},
+ {"capability":"tests","source":"node:test","outcome":"ported to vitest","status":"verified","next_action":"none"}
+]

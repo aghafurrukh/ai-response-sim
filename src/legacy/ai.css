@@ -1,0 +1,9 @@
+.ai-status{display:flex;align-items:center;gap:10px;border:1px solid #dfe7df;background:#eef3ec;border-radius:8px;padding:12px 14px;margin:0 0 15px;color:#586c5c;font-size:10px;line-height:1.5}
+.ai-status[hidden]{display:none}
+.ai-status.error{background:#f7eee9;border-color:#eadbd4;color:#84594c}
+.ai-status-mark{font-size:16px;color:#6d8d75;flex:none}
+.ai-status.error .ai-status-mark{color:#a66d58}
+.ai-status .button{margin-left:auto;flex:none}
+.ai-status.loading .ai-status-mark{animation:ai-spin 1.6s linear infinite}
+@keyframes ai-spin{to{transform:rotate(360deg)}}
+.room-layout[hidden]{display:none}
