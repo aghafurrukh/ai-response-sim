@@ -64,6 +64,7 @@ function createEngine(config = {}) {
       ...(scenario.caseId === 'vireon' ? ['Keep investment alternatives distinct: commit €6M to SEA, gate the SEA rollout, revisit the US alternative. Pricing and US assembly are separate recovery decisions; US assembly does not guarantee tariff relief.'] : []),
       'Only use provided scenario context and the supplied reactions. Do not invent evidence, sources, real-world facts, numbers, or laws. State uncertainty and preserve competing possibilities.',
       'Show how reactions connect in a cause-and-effect chain, including second-order effects. Update qualitative world-state labels only; do not assign numerical scores.',
+      ...(scenario.branch ? [`Counterfactual branch ${scenario.branch.path}: the company has committed to "${scenario.branch.title}" from the start. Condition every causal link on this response only. All outcomes are hypothetical simulation, not observed facts or forecasts. Do not state numerical financial outcomes.`] : []),
       ...(config.includeSurprises ? ['In later rounds, surface a plausible unexpected development or second-order effect grounded in the supplied context. Label it hypothetical, not a new factual claim.'] : []),
       'Return only JSON: title (max 100 characters), worldUpdate (max 700 characters), worldState (strings max 120 characters for customerConfidence, competitivePressure, deliveryReadiness, regulatoryClarity), chain (3-6 {actor,event} links, actor max 80 characters, event max 320), risks (2-5 strings max 300 characters each), opportunities (1-4 strings max 300 characters each), responseOptions (exactly three options with ids pilot, commit, learn; each has title max 80 characters and description max 260 characters).'
     ].join(' ');
@@ -137,7 +138,8 @@ function compactScenario(scenario) {
   return {
     ...(scenario.caseId === 'vireon' ? { caseEvidence: { asOf: CASE.asOf, fictional: true, facts: CASE.facts, observations: CASE.observations, sourceLimits: 'All company data is mock. Snapshot only; no live readings. Do not conflate separator and pump duties, recorded readings and series, plans and actuals, or instrument status and revisit gate. US final assembly duty eligibility and costs are unknown.' } } : {}),
     move: scenario.move, context: scenario.context || '', objective: scenario.objective || '', horizon: scenario.horizon || '', totalRounds: scenario.totalRounds,
-    actors: scenario.actors.map(({ id, name, side, category, interest }) => ({ id, name, side, category, interest }))
+    actors: scenario.actors.map(({ id, name, side, category, interest }) => ({ id, name, side, category, interest })),
+    ...(scenario.branch ? { counterfactualBranch: { path: scenario.branch.path, committedResponse: scenario.branch.title, description: scenario.branch.description, note: 'Hypothetical branch; every actor reacts to this response only.' } } : {})
   };
 }
 

@@ -43,3 +43,6 @@ use the editor.
 ## Case scenarios
 - Keep the fictional case pack in src/lib/vireon.json and pure case helpers in src/lib/vireon-case.mjs, shared by the dashboard and agent; include both in the agent container. Why: one sourced snapshot avoids divergent facts and preserves Worker-compatible logic.
 - Keep case observation provenance, periods and plan/estimate labels distinct from hypothetical round outcomes; evaluate revisit thresholds independently of assumption status. Why: historical readings and mock series can disagree and a weakened assumption can already trigger review.
+
+## Counterfactual branches
+- src/lib/counterfactual.mjs builds three deep-cloned branches (commit/pilot/learn) from identical starting evidence and runs each through the existing round generator (offline or /api/simulation/round) with its response fixed from round 1 via scenario.branch. Why: genuine independent simulations, not three descriptions from one history; no per-branch financial numbers without case data.

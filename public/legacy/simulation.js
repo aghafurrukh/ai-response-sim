@@ -62,7 +62,7 @@
     };
     let pool = byCategory[actor.id] || (actor.side === 'internal' ? byCategory.operations : byCategory.customers);
     let reaction = pool[(stage - 1) % pool.length];
-    if (stage > 1) reaction += ` ${follow}`;
+    if (stage > 1 || previousResponse) reaction += ` ${follow}`;
     return { actorId: actor.id, actorName: actor.name, side: actor.side, category: actor.category, interest: actor.interest, reaction, rationale: `${actor.name} is responding through the lens of its stated interest: ${actor.interest || 'its own objectives and constraints'}`, uncertainty: stage === 1 ? 'Medium' : 'High', evidenceType: 'Synthetic hypothesis', impact: actor.side === 'internal' ? 'Execution' : 'Market' };
   }
 
@@ -71,7 +71,7 @@
     if (roundIndex < 0 || roundIndex >= scenario.totalRounds) throw new Error('This round is outside the configured simulation.');
     if (scenario.caseId === 'vireon') return Vireon.generateCaseRound(scenario, roundIndex);
     const prev = scenario.rounds[roundIndex - 1];
-    const reactions = scenario.actors.map(actor => reactionFor(actor, scenario, roundIndex, prev && prev.responseId));
+    const reactions = scenario.actors.map(actor => reactionFor(actor, scenario, roundIndex, (prev && prev.responseId) || (scenario.branch && scenario.branch.responseId)));
     const external = reactions.filter(r => r.side === 'external');
     const internal = reactions.filter(r => r.side === 'internal');
     const chain = [];
