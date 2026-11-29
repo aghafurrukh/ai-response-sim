@@ -1,5 +1,6 @@
 type Job = { state: string; result?: unknown; error?: string };
-export const MARITIME_AGENT_ID = '52a39e98-a960-46f2-892f-a89816473e25';
+export const MARITIME_AGENT_ID = process.env.MARITIME_AGENT_ID || 'c88df784-0cc6-4f6b-a94b-6a4ab5423241';
+
 
 export async function maritimeCommand(token: string, conversationId: string, command: unknown, fetchImpl = fetch): Promise<Job> {
   const response = await fetchImpl(`https://api.maritime.sh/api/agents/${MARITIME_AGENT_ID}/chat`, {
