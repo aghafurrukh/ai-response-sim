@@ -1,6 +1,6 @@
 # Atenos Maritime agent
 
-The existing dashboard remains on Lovable, with its original UI, browser-local rehearsals, and Lovable AI provider. This separate agent uses OpenRouter and persistent Maritime storage. The two interfaces share simulation logic, **not session data**; this is not a dashboard-to-Maritime chat connection.
+The dashboard remains on Lovable with its original UI and browser-local rehearsals. Live rounds, comparisons and briefs now run on the private Maritime agent using OpenRouter. The dashboard server holds MARITIME_TOKEN; no credentials go to the browser. Chunked JSON-over-chat jobs return structured results without changing conversational agent sessions. There is no automatic Lovable AI fallback.
 
 ## Configuration
 
@@ -10,7 +10,7 @@ The existing dashboard remains on Lovable, with its original UI, browser-local r
 - `AGENT_DATA_DIR`: defaults to `/data/atenos`; only override for local development.
 - `MARITIME_TOKEN`: deployment credential, used only by the CLI, **never injected into the running agent**.
 
-Keys saved in Lovable do not automatically appear in Maritime. Configure OpenRouter as a secret in the Maritime agent's **Env** tab before starting it. The dashboard's built-in AI remains unchanged; its workspace usage monitoring does not cover this separate OpenRouter agent.
+Keys saved in Lovable do not automatically appear in Maritime. Configure OpenRouter as a secret in the Maritime agent's **Env** tab before starting it. OpenRouter and Maritime usage are billed separately from Lovable; dashboard hosting remains on Lovable. Never bake keys into Docker images.
 
 ## Local use
 

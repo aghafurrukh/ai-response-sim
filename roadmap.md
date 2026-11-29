@@ -5,4 +5,7 @@
 - [x] Add OpenRouter chat agent, persistent sessions, background work, and tests.
 - [x] Add Docker packaging and secure deployment instructions.
 - [x] Verify the complete agent rehearsal and dashboard regression flow.
-- [ ] Deploy to Maritime — blocked by account balance: Maritime reports no eligible deployment tier.
+- [x] Deploy to Maritime — existing agent is active.
+- [x] Connect dashboard round, comparison and brief requests to private Maritime jobs.
+- [ ] Deploy updated adapter and verify live Vireon dashboard — blocked until OPENROUTER_API_KEY is saved in Maritime Env; token lacks secrets scope. Preserve current container until configured.
+- [x] Verify demo regression and bridge tests — 32 dashboard tests, 16 agent tests; Vireon demo displays eight actors.

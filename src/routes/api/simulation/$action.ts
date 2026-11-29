@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { createEngine, ModelError } from "@/lib/ai-engine.server";
+import { ModelError, validateScenario } from "@/lib/ai-engine.server";
+import { runMaritime } from "@/lib/maritime.server";
 
 const MAX_BODY_BYTES = 1_000_000;
 
@@ -28,13 +29,12 @@ export const Route = createFileRoute("/api/simulation/$action")({
             throw new ModelError("Request body must be valid JSON.", 400);
           }
           if (!body || !body.scenario) throw new ModelError("Request must include a scenario.", 400);
-          const engine = createEngine();
-          const result =
-            action === "round"
-              ? await engine.generateRound(body.scenario, body.roundIndex)
-              : action === "compare"
-                ? await engine.compare(body.scenario)
-                : await engine.brief(body.scenario);
+          validateScenario(body.scenario);
+          const token = process.env['MARITIME_TOKEN'];
+          if (!token) throw new ModelError('Maritime connection is not configured.', 503);
+          let result;
+          try { result = await runMaritime({ ...body, action }, token); }
+          catch (error) { throw new ModelError(error instanceof Error ? error.message : 'Maritime request failed.', 502); }
           return json(200, { ok: true, result });
         } catch (error) {
           const known = error instanceof ModelError;
